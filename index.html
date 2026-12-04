@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maison Argent — Automóviles de colección</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero__inner">
+    <p class="hero__wordmark">Maison Argent</p>
+    <h1 class="hero__headline">Cada vehículo sale del taller una sola vez.</h1>
+    <p class="hero__sub">Fabricamos en series cortas desde 1978. Lo que ves en este catálogo es lo que hay hoy en nuestro patio de entregas — no un inventario simulado.</p>
+  </div>
+  <dl class="hero__stats">
+    <div class="stat">
+      <dt>En patio hoy</dt>
+      <dd id="stat-total">—</dd>
+    </div>
+    <div class="stat">
+      <dt>Tiempo medio de entrega</dt>
+      <dd>6 semanas</dd>
+    </div>
+    <div class="stat">
+      <dt>Taller fundado</dt>
+      <dd>1978</dd>
+    </div>
+  </dl>
+</header>
+
+<main>
+  <section class="filterbar" aria-label="Filtrar catálogo">
+    <div class="field field--search">
+      <label for="search">Buscar por modelo</label>
+      <input type="text" id="search" placeholder="Ej. Corsaro, Velarion…" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="bodytype">Carrocería</label>
+      <select id="bodytype">
+        <option value="todos">Todas</option>
+        <option value="sedan">Sedán</option>
+        <option value="coupe">Coupé</option>
+        <option value="convertible">Convertible</option>
+        <option value="suv">SUV</option>
+        <option value="gt">Gran Turismo</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="sort">Ordenar por</label>
+      <select id="sort">
+        <option value="reciente">Año, más reciente</option>
+        <option value="precio-asc">Precio, menor a mayor</option>
+        <option value="precio-desc">Precio, mayor a menor</option>
+      </select>
+    </div>
+  </section>
+
+  <section class="catalog" aria-label="Catálogo de vehículos">
+    <div class="catalog__grid" id="grid"></div>
+    <p class="catalog__empty" id="empty" hidden>No hay ningún modelo que coincida con esa búsqueda. Prueba con otra carrocería o borra el texto.</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <p class="footer__wordmark">Maison Argent</p>
+    <p>Avenida del Taller 14, zona industrial norte · Visitas con cita previa</p>
+    <p>contacto@maisonargent.example · +52 999 000 0000</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
