@@ -228,6 +228,23 @@ function initSimuladorSesgo() {
   actualizar();
 }
 
+function initDarkPatternDemo() {
+  const comprar = document.getElementById("btn-comprar-trampa");
+  const cancelar = document.getElementById("btn-cancelar-trampa");
+  const resultado = document.getElementById("resultado-trampa");
+  if (!comprar || !cancelar || !resultado) return;
+
+  comprar.addEventListener("click", () => {
+    resultado.textContent = "Elegiste 'Comprar ahora' — nota qué tan fácil fue encontrar este botón.";
+  });
+
+  cancelar.addEventListener("click", () => {
+    resultado.textContent = "Elegiste 'cancelar' — nota cuánto más difícil fue localizar y leer esta opción.";
+  });
+}
+
+initDarkPatternDemo();
+
 initSimuladorSesgo();
 
 // ---------- Init ----------

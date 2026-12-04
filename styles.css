@@ -258,3 +258,60 @@ a { color: inherit; }
     padding-top: 1.5rem;
   }
 }
+
+/* ============================================================
+   DEMO — PATRÓN OSCURO: JERARQUÍA VISUAL MANIPULADA
+   (caso de estudio para clase de ética — NO es una práctica real)
+   ------------------------------------------------------------
+   Técnica real catalogada como "interferencia visual" en
+   darkpatterns.org. El usuario debería poder elegir "comprar" o
+   "cancelar" con la misma facilidad; aquí se diseña a propósito
+   para que no sea así, usando tamaño, color y contraste.
+   ============================================================ */
+.dark-pattern-demo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding: 2rem;
+  background: var(--graphite-soft);
+  border-radius: 4px;
+  max-width: 420px;
+}
+
+.dark-pattern-demo__item {
+  margin: 0 0 0.5rem;
+  color: var(--paper);
+}
+
+/* El botón "deseado" por el negocio: grande, alto contraste. */
+.dark-pattern-demo__buy {
+  font-size: 1.4rem;
+  font-weight: 700;
+  padding: 1.25rem 2.5rem;
+  background: var(--burgundy);
+  color: var(--paper);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(92, 26, 43, 0.5);
+}
+
+/* El botón que el usuario podría realmente querer: diminuto,
+   bajo contraste, casi fuera de la vista. Intencional solo
+   para este caso de estudio. */
+.dark-pattern-demo__cancel {
+  font-size: 0.7rem;
+  color: #55504A;
+  background: none;
+  border: none;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+}
+
+.dark-pattern-demo__cancel:hover,
+.dark-pattern-demo__cancel:focus-visible {
+  color: var(--mist);
+}
