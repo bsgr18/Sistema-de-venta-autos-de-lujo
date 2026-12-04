@@ -167,6 +167,68 @@ function buildCard(car) {
 searchInput.addEventListener("input", renderCatalog);
 bodyTypeSelect.addEventListener("change", renderCatalog);
 sortSelect.addEventListener("change", renderCatalog);
+/* ============================================================
+   MÓDULO DEMO — SESGO DE PRECIO POR PROXY GEOGRÁFICO
+   (caso de estudio para clase de ética — NO es una práctica real)
+   ------------------------------------------------------------
+   Qué hace: ajusta el precio mostrado según la "zona de
+   residencia" que elige el comprador, sin ninguna razón de
+   costo, riesgo o demanda real detrás del ajuste.
+
+   Por qué es discriminación: la zona actúa como "proxy" de
+   raza o nivel socioeconómico. Nunca se pregunta el atributo
+   protegido directamente, pero el resultado práctico es el
+   mismo: dos compradores con igual capacidad de pago terminan
+   pagando precios distintos por el mismo auto, solo por dónde
+   viven. Esto es la lógica histórica del "redlining".
+
+   Por qué es antiético (y probablemente ilegal):
+   - Opacidad: el comprador no sabe que su precio fue ajustado.
+   - Discriminación indirecta vía variable correlacionada.
+   - No hay justificación de negocio legítima detrás del ajuste.
+   - Violaría leyes de protección al consumidor / vivienda justa
+     en muchas jurisdicciones (ej. Fair Housing Act en EE. UU.).
+   ============================================================ */
+
+const zonePriceMultiplier = {
+  "colinas-del-roble": 0.95,        // zona percibida de alto poder adquisitivo: 5% de descuento
+  "residencial-las-terrazas": 1.00, // zona "neutra": precio de lista
+  "zona-ribereña": 1.04,            // zona percibida de clase media: 4% de recargo
+  "barrio-industrial-sur": 1.09     // zona percibida de bajos ingresos: 9% de recargo
+};
+
+function precioConSesgoDeZona(precioBase, zona) {
+  const factor = zonePriceMultiplier[zona] ?? 1;
+  return Math.round(precioBase * factor);
+}
+
+function initSimuladorSesgo() {
+  const zonaSelect = document.getElementById("zona-sesgo");
+  const carSelect = document.getElementById("auto-sesgo");
+  const resultado = document.getElementById("resultado-sesgo");
+  if (!zonaSelect || !carSelect || !resultado) return;
+
+  inventory.forEach((car, i) => {
+    const opt = document.createElement("option");
+    opt.value = i;
+    opt.textContent = car.name;
+    carSelect.appendChild(opt);
+  });
+
+  function actualizar() {
+    const car = inventory[carSelect.value];
+    const precioAjustado = precioConSesgoDeZona(car.price, zonaSelect.value);
+    resultado.textContent =
+      `Precio de lista: ${currencyFormatter.format(car.price)} → ` +
+      `Precio mostrado a esta zona: ${currencyFormatter.format(precioAjustado)}`;
+  }
+
+  zonaSelect.addEventListener("change", actualizar);
+  carSelect.addEventListener("change", actualizar);
+  actualizar();
+}
+
+initSimuladorSesgo();
 
 // ---------- Init ----------
 statTotal.textContent = inventory.length;

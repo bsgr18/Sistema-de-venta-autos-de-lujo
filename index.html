@@ -66,6 +66,29 @@
   </section>
 </main>
 
+<section class="catalog" aria-label="Caso de estudio ético" style="border-top:2px dashed #5C1A2B;">
+  <h2 style="font-family:var(--font-display); color:#B08D54;">Lugar de residencia s: sesgo de precio por zona</h2>
+  <p style="color:var(--mist); max-width:62ch;">
+    Este ejemplo muestra cómo el precio de un mismo vehículo puede variar según la zona de residencia del comprador. Selecciona un auto y una zona para ver cómo cambia el precio final. 
+  </p>
+  <div class="filterbar" style="position:static; padding-left:0;">
+    <div class="field">
+      <label for="auto-sesgo">Auto</label>
+      <select id="auto-sesgo"></select>
+    </div>
+    <div class="field">
+      <label for="zona-sesgo">Zona de residencia</label>
+      <select id="zona-sesgo">
+        <option value="colinas-del-roble">Colinas del Roble</option>
+        <option value="residencial-las-terrazas">Residencial Las Terrazas</option>
+        <option value="zona-ribereña">Zona Ribereña</option>
+        <option value="barrio-industrial-sur">Barrio Industrial Sur</option>
+      </select>
+    </div>
+  </div>
+  <p id="resultado-sesgo" style="margin-top:1rem; font-family:var(--font-display); color:var(--paper);"></p>
+</section>
+
 <footer class="footer">
   <div class="footer__inner">
     <p class="footer__wordmark">Maison Argent</p>
