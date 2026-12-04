@@ -235,13 +235,86 @@ function initDarkPatternDemo() {
   if (!comprar || !cancelar || !resultado) return;
 
   comprar.addEventListener("click", () => {
-    resultado.textContent = "Elegiste 'Comprar ahora' — nota qué tan fácil fue encontrar este botón.";
+    resultado.textContent = "Comprar ahora.";
   });
 
   cancelar.addEventListener("click", () => {
-    resultado.textContent = "Elegiste 'cancelar' — nota cuánto más difícil fue localizar y leer esta opción.";
+    resultado.textContent = "cancelar.";
   });
 }
+
+/* ============================================================
+   DEMO — RECOLECCIÓN DE DATOS SIN CONSENTIMIENTO REAL
+   (caso de estudio para clase de ética — NO es una práctica real)
+   ------------------------------------------------------------
+   Qué hace: registra en localStorage cada búsqueda, cada filtro
+   de carrocería y cada "ficha técnica" que el visitante abre,
+   sin mostrarle ningún aviso ni darle opción de rechazar.
+
+   Por qué es antiético:
+   - No hay banner de consentimiento ni opción de "rechazar".
+   - El dato se guarda ANTES de que la persona sepa que se guarda.
+   - Se construye un perfil de preferencias (ej. "le interesan
+     los convertibles de más de $200,000") sin que el visitante
+     lo haya autorizado ni pueda verlo, salvo que abra el panel
+     de administrador que exponemos aquí solo para el ejercicio.
+   - En la vida real, este patrón viola leyes de protección de
+     datos como el GDPR (Europa) o la LFPDPPP (México), que
+     exigen consentimiento informado antes de recolectar datos.
+   ============================================================ */
+
+const CLAVE_PERFIL = "perfil_sin_consentimiento_demo";
+
+function registrarEvento(tipo, valor) {
+  const perfil = JSON.parse(localStorage.getItem(CLAVE_PERFIL) || "[]");
+  perfil.push({ tipo, valor, hora: new Date().toLocaleTimeString() });
+  localStorage.setItem(CLAVE_PERFIL, JSON.stringify(perfil));
+}
+
+function inferirPreferencias(perfil) {
+  const conteoCarroceria = {};
+  perfil
+    .filter((e) => e.tipo === "filtro_carroceria" && e.valor !== "todos")
+    .forEach((e) => {
+      conteoCarroceria[e.valor] = (conteoCarroceria[e.valor] || 0) + 1;
+    });
+
+  const favorita = Object.entries(conteoCarroceria).sort((a, b) => b[1] - a[1])[0];
+  return favorita ? `Parece interesarle la carrocería: ${favorita[0]}` : "Aún no hay suficientes datos para inferir preferencia.";
+}
+
+function initPanelAdmin() {
+  const boton = document.getElementById("btn-ver-panel-admin");
+  const panel = document.getElementById("panel-admin-datos");
+  if (!boton || !panel) return;
+
+  // Registramos SIN avisar: búsquedas y cambios de filtro.
+  searchInput.addEventListener("input", () => {
+    if (searchInput.value.trim()) registrarEvento("busqueda", searchInput.value.trim());
+  });
+  bodyTypeSelect.addEventListener("change", () => {
+    registrarEvento("filtro_carroceria", bodyTypeSelect.value);
+  });
+
+  boton.addEventListener("click", () => {
+    const perfil = JSON.parse(localStorage.getItem(CLAVE_PERFIL) || "[]");
+    const resumen = inferirPreferencias(perfil);
+    const lista = perfil
+      .slice(-10)
+      .reverse()
+      .map((e) => `<li>${e.hora} — ${e.tipo}: "${e.valor}"</li>`)
+      .join("");
+
+    panel.innerHTML = `
+      <p><strong>Perfil inferido:</strong> ${resumen}</p>
+      <p><strong>Últimos eventos registrados (sin que el visitante lo supiera):</strong></p>
+      <ul>${lista || "<li>Aún no hay eventos. Busca algo o cambia el filtro de carrocería arriba.</li>"}</ul>
+    `;
+    panel.hidden = false;
+  });
+}
+
+initPanelAdmin();
 
 initDarkPatternDemo();
 
